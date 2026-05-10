@@ -375,9 +375,9 @@ export const selectPaginatedTasks = createSelector(
 )
 export const selectTaskStats = createSelector(selectAllTasks, (items) => ({
   total: items.length,
-  todo: items.filter((t) => t.status === 'todo').length,
-  inProgress: items.filter((t) => t.status === 'in_progress').length,
-  done: items.filter((t) => t.status === 'done').length,
+  todo: items.filter((t: { status: string }) => t.status === 'todo').length,
+  inProgress: items.filter((t: { status: string }) => t.status === 'in_progress').length,
+  done: items.filter((t: { status: string }) => t.status === 'done').length,
 }))
 export const selectRecentTasks = createSelector(selectAllTasks, (items) =>
   [...items]

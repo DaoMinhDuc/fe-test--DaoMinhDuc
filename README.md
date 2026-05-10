@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# TaskBoard Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Demo Link:** [https://fe-test-dao-minh-duc.vercel.app/](https://fe-test-dao-minh-duc.vercel.app/)
 
-Currently, two official plugins are available:
+The TaskBoard project is a task management application featuring a modern, user-friendly interface built with React, TypeScript, and Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Installation & Running
 
-## React Compiler
+Environment Requirements: **Node.js** (v18+ recommended).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Download or clone the project source code**
+2. **Install dependencies:**
+   Open your terminal in the project directory and run:
+   ```bash
+   npm install
+   ```
 
-## Expanding the ESLint configuration
+3. **Run the project in Development mode:**
+   ```bash
+   npm run dev
+   ```
+   The application will be running at `http://localhost:5173` by default.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+4. **Build the project for Production:**
+   ```bash
+   npm run build
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## ✨ Implemented Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The application provides a complete task management system with the following features:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 1. Authentication
+- Modern **Login** and **Register** interfaces with a split-screen design.
+- Comprehensive form input validation.
+- **Protected Routes** to prevent unauthorized access to the main application pages.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Dashboard
+- Intuitive dashboard interface displaying key metrics (Statistic Cards).
+- Project progress tracking using Progress charts (Total, Done, In Progress, Todo).
+- A quick view of the 5 most recently created or updated tasks.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 3. Task Management (CRUD)
+- **Create and Update Tasks**: Convenient Modal form integrating full details such as title, description, priority, due date, and tags.
+- **Delete Tasks**: Integrated Popconfirm to prevent accidental data loss.
+- **Quick Status Change**: Update task statuses (Todo, In Progress, Done) directly from the list.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 4. Search, Filter & Pagination
+- Search tasks by title (Optimized with Debounce for better performance).
+- Multi-criteria filtering: By status, priority, or due date range.
+- Reset all filters with a single click.
+- Table view with built-in pagination support.
+
+### 5. User Experience & Interface (UX/UI)
+- **Global Theme System**: The entire project uses a centralized color configuration (Theme Config), making it easy to maintain and change the app's visual style.
+- **Notifications**: Uses `react-hot-toast` for elegant, non-intrusive success and error notifications.
+- **Responsive Design**: Fully compatible across different screen sizes (Desktop, Tablet, Mobile) with a flexible, collapsible Sidebar.
+- Modern iconography powered by **Iconify** and **Ant Design**.
+
+## 🛠 Tech Stack
+- **Core:** React, TypeScript, Vite.
+- **UI Framework:** Ant Design.
+- **State Management:** Redux Toolkit.
+- **Routing:** React Router v6.
+- **Styling:** CSS/LESS Modules, Vanilla CSS combined with custom Design Tokens.
+- **Libraries:** react-hot-toast, dayjs, iconify.
