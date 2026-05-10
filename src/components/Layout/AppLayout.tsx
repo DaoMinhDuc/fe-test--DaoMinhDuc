@@ -1,0 +1,241 @@
+import React from 'react'
+import { Layout, Menu, Typography, Badge, Dropdown, Avatar } from 'antd'
+import {
+  DashboardOutlined,
+  UnorderedListOutlined,
+  ThunderboltOutlined,
+  LogoutOutlined,
+  UserOutlined,
+  SettingOutlined,
+} from '@ant-design/icons'
+import { useNavigate, useLocation, Outlet } from 'react-router-dom'
+import { useAppSelector } from '../../hooks/useAppStore'
+import { selectTaskStats } from '../../store/tasksSlice'
+import { useAuth } from '../../hooks/useAuth'
+const { Sider, Header, Content } = Layout
+const { Title, Text } = Typography
+const NAV_ITEMS = [
+  { key: '/', icon: <DashboardOutlined />, label: 'Dashboard' },
+  { key: '/tasks', icon: <UnorderedListOutlined />, label: 'Danh sách Task' },
+]
+const AppLayout: React.FC = () => {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const stats = useAppSelector(selectTaskStats)
+  const { user, logout } = useAuth()
+  const [collapsed, setCollapsed] = React.useState(false)
+  const selectedKey = location.pathname === '/' ? '/' : '/tasks'
+  const userMenuItems = [
+    {
+      key: 'profile',
+      icon: <UserOutlined />,
+      label: 'Hồ sơ cá nhân',
+    },
+    {
+      key: 'settings',
+      icon: <SettingOutlined />,
+      label: 'Cài đặt',
+    },
+    { type: 'divider' as const },
+    {
+      key: 'logout',
+      icon: <LogoutOutlined />,
+      label: 'Đăng xuất',
+      danger: true,
+    },
+  ]
+  const handleUserMenuClick = ({ key }: { key: string }) => {
+    if (key === 'logout') logout()
+  }
+  const userInitial = user?.name?.charAt(0).toUpperCase() ?? 'U'
+  const userAvatarBg = `hsl(${(user?.name?.charCodeAt(0) ?? 65) * 15 % 360}, 60%, 55%)`
+  const pageTitles: Record<string, string> = {
+    '/': 'Dashboard',
+    '/tasks': 'Quản lý Task',
+  }
+  return (
+    <Layout style={{ minHeight: '100vh' }}>
+      <Sider
+        width={240}
+        breakpoint="lg"
+        collapsedWidth={64}
+        onCollapse={(value) => setCollapsed(value)}
+        style={{
+          background: 'linear-gradient(180deg, #be185d 0%, #db2777 60%, #ec4899 100%)',
+          boxShadow: '4px 0 20px rgba(236,72,153,0.15)',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          height: '100vh',
+          zIndex: 100,
+          overflowY: 'auto',
+          overflowX: 'hidden',
+        }}
+        theme="dark"
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: collapsed ? 'center' : 'flex-start',
+            gap: 12,
+            padding: collapsed ? '20px 0 16px' : '20px 20px 16px',
+            borderBottom: '1px solid rgba(255,255,255,0.08)',
+          }}
+        >
+          <div
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 10,
+              background: 'linear-gradient(135deg, #fbcfe8, #f472b6)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 4px 12px rgba(244,114,182,0.5)',
+              flexShrink: 0,
+            }}
+          >
+            <ThunderboltOutlined style={{ color: '#be185d', fontSize: 18 }} />
+          </div>
+          {!collapsed && (
+            <Title
+              level={4}
+              style={{
+                color: '#fdf2f8',
+                margin: 0,
+                fontWeight: 800,
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+              }}
+            >
+              TaskBoard
+            </Title>
+          )}
+        </div>
+        {!collapsed && (
+          <div
+            style={{
+              margin: '16px 12px',
+              padding: '12px 16px',
+              borderRadius: 12,
+              background: 'rgba(255,255,255,0.15)',
+              border: '1px solid rgba(255,255,255,0.2)',
+            }}
+          >
+            <Text style={{ color: '#fbcfe8', fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              Tổng công việc
+            </Text>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 6 }}>
+              <span style={{ color: '#fff', fontSize: 28, fontWeight: 800, lineHeight: 1 }}>
+                {stats.total}
+              </span>
+              <div>
+                <div style={{ fontSize: 11, color: '#a7f3d0', fontWeight: 500 }}>
+                  ✓ {stats.done} done
+                </div>
+                <div style={{ fontSize: 11, color: '#fde047', fontWeight: 500 }}>
+                  ⟳ {stats.inProgress} in progress
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+        <Menu
+          theme="dark"
+          mode="inline"
+          selectedKeys={[selectedKey]}
+          style={{
+            background: 'transparent',
+            border: 'none',
+            padding: '0 8px',
+            marginTop: collapsed ? 16 : 0,
+          }}
+          items={NAV_ITEMS.map((item) => ({
+            key: item.key,
+            icon: item.icon,
+            label:
+              item.key === '/tasks' && !collapsed ? (
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span>{item.label}</span>
+                  {stats.inProgress > 0 && (
+                    <Badge
+                      count={stats.inProgress}
+                      size="small"
+                      style={{ background: '#ec4899', fontSize: 10, minWidth: 18, height: 18, lineHeight: '18px', boxShadow: 'none' }}
+                    />
+                  )}
+                </span>
+              ) : (
+                item.label
+              ),
+            onClick: () => navigate(item.key),
+            style: {
+              borderRadius: 8,
+              marginBottom: 2,
+              height: 44,
+            },
+          }))}
+        />
+      </Sider>
+      <Layout style={{ marginLeft: collapsed ? 64 : 240, minHeight: '100vh', background: '#fdf2f8', transition: 'margin-left 0.2s' }}>
+        <Header
+          style={{
+            background: '#fff',
+            padding: '0 24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            boxShadow: '0 1px 8px rgba(0,0,0,0.06)',
+            height: 64,
+            position: 'sticky',
+            top: 0,
+            zIndex: 90,
+            borderBottom: '1px solid #f1f5f9',
+          }}
+        >
+          <Title level={4} style={{ margin: 0, color: '#1e293b', fontWeight: 700 }}>
+            {pageTitles[selectedKey]}
+          </Title>
+          <Dropdown
+            menu={{
+              items: userMenuItems,
+              onClick: handleUserMenuClick,
+            }}
+            placement="bottomRight"
+            trigger={['click']}
+          >
+            <div
+              style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+            >
+              <Badge dot color="#22c55e" offset={[-2, 28]}>
+                <Avatar
+                  style={{
+                    background: userAvatarBg,
+                    fontWeight: 700,
+                    fontSize: 14,
+                  }}
+                  size={36}
+                >
+                  {userInitial}
+                </Avatar>
+              </Badge>
+              <div style={{ lineHeight: 1.3 }}>
+                <div style={{ fontWeight: 600, fontSize: 13, color: '#1e293b' }}>
+                  {user?.name ?? 'User'}
+                </div>
+                <div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'capitalize' }}>
+                  {user?.role ?? 'member'}
+                </div>
+              </div>
+            </div>
+          </Dropdown>
+        </Header>
+        <Content style={{ minHeight: 'calc(100vh - 64px)' }}>
+          <Outlet />
+        </Content>
+      </Layout>
+    </Layout>
+  )
+}
+export default AppLayout
