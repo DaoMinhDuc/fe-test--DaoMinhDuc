@@ -5,6 +5,7 @@ import viVN from 'antd/locale/vi_VN'
 import { store } from './store'
 import { antdTheme } from './theme'
 import AppRouter from './router/AppRouter'
+import { Toaster } from 'react-hot-toast'
 function App() {
   return (
     <Provider store={store}>
@@ -12,6 +13,7 @@ function App() {
         <AntApp>
           <BrowserRouter>
             <AppRouter />
+            <Toaster position="top-right" toastOptions={{ style: { borderRadius: '12px', background: '#333', color: '#fff' } }} />
           </BrowserRouter>
         </AntApp>
       </ConfigProvider>

@@ -11,6 +11,7 @@ import {
 } from 'antd'
 import { Icon } from '@iconify/react'
 import dayjs from 'dayjs'
+import toast from 'react-hot-toast'
 import type { Task } from '../../../types/task'
 import { useAppDispatch } from '../../../store/hooks'
 import { addTask, updateTask } from '../../../store/tasksSlice'
@@ -46,11 +47,14 @@ const TaskModal: React.FC<TaskModalProps> = ({ open, editingTask, onClose }) => 
       }
       if (editingTask) {
         dispatch(updateTask({ ...editingTask, ...payload }))
+        toast.success('Cập nhật task thành công!')
       } else {
         dispatch(addTask(payload))
+        toast.success('Thêm task mới thành công!')
       }
       onClose()
     } catch {
+      toast.error('Vui lòng kiểm tra lại thông tin.')
     }
   }
   return (

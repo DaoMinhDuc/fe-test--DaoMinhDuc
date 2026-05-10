@@ -34,6 +34,7 @@ import {
   isOverdue,
 } from '../../../utils/taskUtils'
 import StatusSelect from './StatusSelect'
+import toast from 'react-hot-toast'
 const { Text } = Typography
 interface TaskTableProps {
   onEdit: (task: Task) => void
@@ -52,10 +53,12 @@ const TaskTable: React.FC<TaskTableProps> = ({ onEdit }) => {
   const handleDelete = (id: string) => {
     dispatch(deleteTask(id))
     setSelectedRowKeys((prev) => prev.filter((k) => k !== id))
+    toast.success('Xóa task thành công!')
   }
   const handleBulkDelete = () => {
     dispatch(deleteManyTasks(selectedRowKeys as string[]))
     setSelectedRowKeys([])
+    toast.success('Xóa các task đã chọn thành công!')
   }
   const rowSelection: TableRowSelection<Task> = {
     selectedRowKeys,

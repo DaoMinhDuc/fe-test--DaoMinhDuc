@@ -4,6 +4,7 @@ import { useAppDispatch } from '../../../store/hooks'
 import { updateTaskStatus } from '../../../store/tasksSlice'
 import { STATUS_LABELS } from '../../../utils/taskUtils'
 import type { TaskStatus } from '../../../types/task'
+import toast from 'react-hot-toast'
 interface StatusSelectProps {
   taskId: string
   currentStatus: TaskStatus
@@ -17,6 +18,7 @@ const StatusSelect: React.FC<StatusSelectProps> = ({ taskId, currentStatus }) =>
   const dispatch = useAppDispatch()
   const handleChange = (value: TaskStatus) => {
     dispatch(updateTaskStatus({ id: taskId, status: value }))
+    toast.success('Cập nhật trạng thái thành công!')
   }
   return (
     <Select
