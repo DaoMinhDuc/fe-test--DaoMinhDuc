@@ -3,6 +3,42 @@
 @tailwind utilities;
 
 /* ── Global Reset ─────────────────────────────────────────────────────────── */
+:root {
+  --bg-page: #fdf2f8;
+  --bg-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border: #fce7f3;
+  --bg-sidebar: linear-gradient(180deg, #be185d 0%, #db2777 60%, #ec4899 100%);
+  --header-bg: #ffffff;
+  --table-header-bg: #fdf2f8;
+  --table-row-hover: #fbcfe8;
+  --table-border: #fce7f3;
+  --table-header-color: #9d174d;
+  --text-dark: #374151;
+  --text-gray: #6b7280;
+  --bg-light: #f1f5f9;
+  --bg-light-alt: #f8fafc;
+}
+
+html.dark {
+  --bg-page: #0f172a;
+  --bg-card: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border: #334155;
+  --bg-sidebar: linear-gradient(180deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+  --header-bg: #1e293b;
+  --table-header-bg: #0f172a;
+  --table-row-hover: #334155;
+  --table-border: #334155;
+  --table-header-color: #f8fafc;
+  --text-dark: #f8fafc;
+  --text-gray: #cbd5e1;
+  --bg-light: #0f172a;
+  --bg-light-alt: #1e293b;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -10,13 +46,46 @@
 body {
   margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
+  background: var(--bg-page);
+  color: var(--text-primary);
 }
 
 /* ── Ant Design Layout override ───────────────────────────────────────────── */
 .ant-layout {
   background: transparent !important;
+}
+
+.task-table .ant-table-thead > tr > th {
+  background: var(--table-header-bg) !important;
+  font-weight: 700 !important;
+  color: var(--table-header-color) !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  border-bottom: 2px solid var(--table-border) !important;
+}
+
+.task-table .ant-table-row:hover > td {
+  background: var(--table-row-hover) !important;
+}
+
+.task-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--border) !important;
+  padding: 14px 16px !important;
+}
+
+/* ── Stat cards ───────────────────────────────────────────────────────────── */
+.stat-card {
+  border-radius: 16px !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg-card) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1) !important;
 }
 
 /* ── Sidebar Menu ─────────────────────────────────────────────────────────── */
@@ -39,39 +108,6 @@ body {
 
 .ant-menu-dark .ant-menu-item-selected {
   color: #fff !important;
-}
-
-/* ── Stat cards ───────────────────────────────────────────────────────────── */
-.stat-card {
-  border-radius: 16px !important;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06) !important;
-  border: 1px solid #e2e8f0 !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-}
-
-.stat-card:hover {
-  transform: translateY(-3px) !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1) !important;
-}
-
-/* ── Task table ───────────────────────────────────────────────────────────── */
-.task-table .ant-table-thead > tr > th {
-  background: #f8fafc !important;
-  font-weight: 700 !important;
-  color: #64748b !important;
-  font-size: 12px !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.06em !important;
-  border-bottom: 2px solid #e2e8f0 !important;
-}
-
-.task-table .ant-table-row:hover > td {
-  background: #f5f3ff !important;
-}
-
-.task-table .ant-table-tbody > tr > td {
-  border-bottom: 1px solid #f1f5f9 !important;
-  padding: 14px 16px !important;
 }
 
 /* ── Tags ─────────────────────────────────────────────────────────────────── */
