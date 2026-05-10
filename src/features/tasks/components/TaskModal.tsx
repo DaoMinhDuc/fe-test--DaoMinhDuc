@@ -9,6 +9,7 @@ import {
   Button,
   Space,
 } from 'antd'
+import { Icon } from '@iconify/react'
 import dayjs from 'dayjs'
 import type { Task } from '../../../types/task'
 import { useAppDispatch } from '../../../store/hooks'
@@ -126,9 +127,9 @@ const TaskModal: React.FC<TaskModalProps> = ({ open, editingTask, onClose }) => 
           <Radio.Group id="task-form-priority" size="large" style={{ width: '100%' }}>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { value: 'low', label: '🟢 Low', bg: '#f0fdf4', border: '#86efac', color: '#166534' },
-                { value: 'medium', label: '🟡 Medium', bg: '#fffbeb', border: '#fcd34d', color: '#92400e' },
-                { value: 'high', label: '🔴 High', bg: '#fff1f2', border: '#fca5a5', color: '#991b1b' },
+                { value: 'low', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#22c55e', fill: '#22c55e' }} /> Low</span>, bg: '#f0fdf4', border: '#86efac', color: '#166534' },
+                { value: 'medium', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#eab308', fill: '#eab308' }} /> Medium</span>, bg: '#fffbeb', border: '#fcd34d', color: '#92400e' },
+                { value: 'high', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#ef4444', fill: '#ef4444' }} /> High</span>, bg: '#fff1f2', border: '#fca5a5', color: '#991b1b' },
               ].map((opt) => (
                 <Radio.Button
                   key={opt.value}

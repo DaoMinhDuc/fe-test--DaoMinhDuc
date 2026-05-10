@@ -7,6 +7,7 @@ import {
   Col,
 } from 'antd'
 import { SearchOutlined, ReloadOutlined, FilterOutlined } from '@ant-design/icons'
+import { Icon } from '@iconify/react'
 import { useAppDispatch, useAppSelector } from '../../../hooks/useAppStore'
 import { setFilter, resetFilters, selectFilters } from '../../../store/tasksSlice'
 import { useDebounce } from '../../../hooks/useUtils'
@@ -94,9 +95,9 @@ const TaskFilters: React.FC = () => {
                 onChange={handlePriorityChange}
                 style={{ width: '100%' }}
                 options={[
-                  { value: 'high', label: '🔴 High' },
-                  { value: 'medium', label: '🟡 Medium' },
-                  { value: 'low', label: '🟢 Low' },
+                  { value: 'high', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#ef4444', fill: '#ef4444' }} /> High</span> },
+                  { value: 'medium', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#eab308', fill: '#eab308' }} /> Medium</span> },
+                  { value: 'low', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#22c55e', fill: '#22c55e' }} /> Low</span> },
                 ]}
               />
             </Col>

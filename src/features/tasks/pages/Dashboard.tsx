@@ -15,6 +15,7 @@ import {
   UnorderedListOutlined,
   ArrowUpOutlined,
 } from '@ant-design/icons'
+import { Icon } from '@iconify/react'
 import { useAppSelector } from '../../../store/hooks'
 import {
   selectTaskStats,
@@ -154,8 +155,8 @@ const Dashboard: React.FC = () => {
         <Col xs={24} lg={15}>
           <AppCard
             title={
-              <span style={{ fontWeight: 700, color: '#1e293b', fontSize: 16 }}>
-                📈 Tiến độ dự án
+              <span style={{ fontWeight: 700, color: '#1e293b', fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Icon icon="lucide:trending-up" style={{ color: '#ec4899', fontSize: 20 }} /> Tiến độ dự án
               </span>
             }
           >
@@ -204,23 +205,23 @@ const Dashboard: React.FC = () => {
         <Col xs={24} lg={9}>
           <AppCard
             title={
-              <span style={{ fontWeight: 700, color: '#1e293b', fontSize: 16 }}>
-                📊 Phân bổ
+              <span style={{ fontWeight: 700, color: '#1e293b', fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Icon icon="lucide:pie-chart" style={{ color: '#ec4899', fontSize: 20 }} /> Phân bổ
               </span>
             }
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
-                { label: 'Todo', value: stats.todo, color: '#f472b6', bg: '#fce7f3', emoji: '📋' },
-                { label: 'In Progress', value: stats.inProgress, color: '#38bdf8', bg: '#e0f2fe', emoji: '🔄' },
-                { label: 'Done', value: stats.done, color: '#10b981', bg: '#d1fae5', emoji: '✅' },
+                { label: 'Todo', value: stats.todo, color: '#f472b6', bg: '#fce7f3', icon: 'lucide:clipboard-list' },
+                { label: 'In Progress', value: stats.inProgress, color: '#38bdf8', bg: '#e0f2fe', icon: 'lucide:refresh-cw' },
+                { label: 'Done', value: stats.done, color: '#10b981', bg: '#d1fae5', icon: 'lucide:check-circle' },
               ].map((item) => (
                 <div
                   key={item.label}
                   style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 12, borderRadius: 12, background: item.bg }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: 20 }}>{item.emoji}</span>
+                    <Icon icon={item.icon} style={{ fontSize: 20, color: item.color }} />
                     <Text style={{ fontWeight: 600, color: '#1e293b' }}>{item.label}</Text>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -259,8 +260,8 @@ const Dashboard: React.FC = () => {
       </Row>
       <AppCard
         title={
-          <span style={{ fontWeight: 700, color: '#1e293b' }}>
-            🕐 5 Task được tạo gần nhất
+          <span style={{ fontWeight: 700, color: '#1e293b', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Icon icon="lucide:clock" style={{ color: '#ec4899', fontSize: 20 }} /> 5 Task được tạo gần nhất
           </span>
         }
       >
