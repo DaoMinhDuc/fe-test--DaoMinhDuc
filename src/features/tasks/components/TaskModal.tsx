@@ -1,3 +1,4 @@
+import { COLORS } from '../../../theme'
 import React, { useEffect } from 'react'
 import {
   Modal,
@@ -60,7 +61,7 @@ const TaskModal: React.FC<TaskModalProps> = ({ open, editingTask, onClose }) => 
   return (
     <Modal
       title={
-        <span style={{ fontSize: 18, fontWeight: 700, color: '#1e293b' }}>
+        <span style={{ fontSize: 18, fontWeight: 700, color: 'COLORS.textPrimary' }}>
           {editingTask ? '✏️ Chỉnh sửa Task' : '➕ Thêm Task mới'}
         </span>
       }
@@ -131,9 +132,9 @@ const TaskModal: React.FC<TaskModalProps> = ({ open, editingTask, onClose }) => 
           <Radio.Group id="task-form-priority" size="large" style={{ width: '100%' }}>
             <div className="grid grid-cols-3 gap-2">
               {[
-                { value: 'low', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#22c55e', fill: '#22c55e' }} /> Low</span>, bg: '#f0fdf4', border: '#86efac', color: '#166534' },
-                { value: 'medium', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#eab308', fill: '#eab308' }} /> Medium</span>, bg: '#fffbeb', border: '#fcd34d', color: '#92400e' },
-                { value: 'high', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#ef4444', fill: '#ef4444' }} /> High</span>, bg: '#fff1f2', border: '#fca5a5', color: '#991b1b' },
+                { value: 'low', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: COLORS.priorityLowIcon, fill: COLORS.priorityLowIcon }} /> Low</span>, bg: COLORS.priorityLowBg, border: COLORS.priorityLowBorder, color: COLORS.priorityLowText },
+                { value: 'medium', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: COLORS.priorityMediumIcon, fill: COLORS.priorityMediumIcon }} /> Medium</span>, bg: COLORS.priorityMediumBg, border: COLORS.priorityMediumBorder, color: COLORS.priorityMediumText },
+                { value: 'high', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: COLORS.error, fill: COLORS.error }} /> High</span>, bg: COLORS.priorityHighBg, border: COLORS.priorityHighBorder, color: COLORS.priorityHighText },
               ].map((opt) => (
                 <Radio.Button
                   key={opt.value}
@@ -177,9 +178,9 @@ const TaskModal: React.FC<TaskModalProps> = ({ open, editingTask, onClose }) => 
               onClick={handleSubmit}
               style={{
                 borderRadius: 8,
-                background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                background: COLORS.btnGradientPurple,
                 border: 'none',
-                boxShadow: '0 4px 12px rgba(99,102,241,0.4)',
+                boxShadow: COLORS.btnShadowPurple,
               }}
             >
               {editingTask ? 'Cập nhật' : 'Thêm Task'}

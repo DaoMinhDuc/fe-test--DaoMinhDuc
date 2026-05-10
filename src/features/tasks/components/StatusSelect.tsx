@@ -5,14 +5,15 @@ import { updateTaskStatus } from '../../../store/tasksSlice'
 import { STATUS_LABELS } from '../../../utils/taskUtils'
 import type { TaskStatus } from '../../../types/task'
 import toast from 'react-hot-toast'
+import { COLORS } from '../../../theme'
 interface StatusSelectProps {
   taskId: string
   currentStatus: TaskStatus
 }
 const STATUS_OPTIONS: { value: TaskStatus; label: string; color: string }[] = [
-  { value: 'todo', label: STATUS_LABELS.todo, color: '#94a3b8' },
-  { value: 'in_progress', label: STATUS_LABELS.in_progress, color: '#38bdf8' },
-  { value: 'done', label: STATUS_LABELS.done, color: '#10b981' },
+  { value: 'todo', label: STATUS_LABELS.todo, color: COLORS.textMuted },
+  { value: 'in_progress', label: STATUS_LABELS.in_progress, color: COLORS.info },
+  { value: 'done', label: STATUS_LABELS.done, color: COLORS.success },
 ]
 const StatusSelect: React.FC<StatusSelectProps> = ({ taskId, currentStatus }) => {
   const dispatch = useAppDispatch()

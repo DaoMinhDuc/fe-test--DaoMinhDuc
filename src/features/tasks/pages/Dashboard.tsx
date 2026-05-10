@@ -25,6 +25,7 @@ import { STATUS_COLORS, STATUS_LABELS, PRIORITY_COLORS, PRIORITY_LABELS, formatD
 import type { Task } from '../../../types/task'
 import type { ColumnsType } from 'antd/es/table'
 import { AppCard } from '../../../components/shared/AppCard'
+import { COLORS } from '../../../theme'
 const { Title, Text } = Typography
 const Dashboard: React.FC = () => {
   const stats = useAppSelector(selectTaskStats)
@@ -38,14 +39,14 @@ const Dashboard: React.FC = () => {
       value: stats.total,
       icon: <UnorderedListOutlined style={{ fontSize: 28 }} />,
       gradient: 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)',
-      color: '#db2777',
+      color: COLORS.primaryHover,
     },
     {
       title: 'Todo',
       value: stats.todo,
       icon: <ClockCircleOutlined style={{ fontSize: 28 }} />,
       gradient: 'linear-gradient(135deg, #f472b6 0%, #ec4899 100%)',
-      color: '#f472b6',
+      color: COLORS.secondary,
     },
     {
       title: 'In Progress',
@@ -68,7 +69,7 @@ const Dashboard: React.FC = () => {
       dataIndex: 'title',
       key: 'title',
       render: (text: string) => (
-        <Text strong style={{ color: '#1e293b' }}>{text}</Text>
+        <Text strong style={{ color: COLORS.textPrimary }}>{text}</Text>
       ),
     },
     {
@@ -103,10 +104,10 @@ const Dashboard: React.FC = () => {
   return (
     <div style={{ padding: 24 }}>
       <div style={{ marginBottom: 24 }}>
-        <Title level={3} style={{ margin: 0, color: '#1e293b' }}>
+        <Title level={3} style={{ margin: 0, color: COLORS.textPrimary }}>
           Overview
         </Title>
-        <Text style={{ color: '#64748b' }}>Tổng quan tiến độ công việc</Text>
+        <Text style={{ color: COLORS.textSecondary }}>Tổng quan tiến độ công việc</Text>
       </div>
       <Row gutter={[24, 24]} style={{ marginBottom: 24 }}>
         {statCards.map((card) => (
@@ -114,12 +115,12 @@ const Dashboard: React.FC = () => {
             <AppCard>
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                 <div>
-                  <Text style={{ color: '#64748b', fontSize: 14, fontWeight: 600 }}>
+                  <Text style={{ color: COLORS.textSecondary, fontSize: 14, fontWeight: 600 }}>
                     {card.title}
                   </Text>
                   <Statistic
                     value={card.value}
-                    valueStyle={{ fontSize: 32, fontWeight: 800, color: '#1e293b', lineHeight: 1.2, marginTop: 4 }}
+                    valueStyle={{ fontSize: 32, fontWeight: 800, color: COLORS.textPrimary, lineHeight: 1.2, marginTop: 4 }}
                   />
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 8 }}>
                     <div style={{ background: `${card.color}15`, padding: '2px 8px', borderRadius: 12, display: 'flex', alignItems: 'center' }}>
@@ -128,7 +129,7 @@ const Dashboard: React.FC = () => {
                         {card.value > 0 ? `${Math.round((card.value / stats.total) * 100)}%` : '0%'}
                       </Text>
                     </div>
-                    <Text style={{ color: '#94a3b8', fontSize: 12 }}>tổng số</Text>
+                    <Text style={{ color: COLORS.textMuted, fontSize: 12 }}>tổng số</Text>
                   </div>
                 </div>
                 <div
@@ -140,7 +141,7 @@ const Dashboard: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#fff',
+                    color: COLORS.bgCard,
                     boxShadow: `0 8px 16px ${card.color}30`,
                   }}
                 >
@@ -155,8 +156,8 @@ const Dashboard: React.FC = () => {
         <Col xs={24} lg={15}>
           <AppCard
             title={
-              <span style={{ fontWeight: 700, color: '#1e293b', fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Icon icon="lucide:trending-up" style={{ color: '#ec4899', fontSize: 20 }} /> Tiến độ dự án
+              <span style={{ fontWeight: 700, color: COLORS.textPrimary, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Icon icon="lucide:trending-up" style={{ color: COLORS.primary, fontSize: 20 }} /> Tiến độ dự án
               </span>
             }
           >
@@ -164,27 +165,27 @@ const Dashboard: React.FC = () => {
               <div style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 24 }}>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                    <Text style={{ color: '#1e293b', fontWeight: 600 }}>Hoàn thành</Text>
+                    <Text style={{ color: COLORS.textPrimary, fontWeight: 600 }}>Hoàn thành</Text>
                     <Text strong style={{ color: '#059669' }}>{stats.done} / {stats.total}</Text>
                   </div>
-                  <Progress percent={donePercent} strokeColor="#10b981" trailColor="#d1fae5" showInfo={false} strokeWidth={12} />
+                  <Progress percent={donePercent} strokeColor={COLORS.success} trailColor={COLORS.authRegTextLight} showInfo={false} strokeWidth={12} />
                 </div>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                    <Text style={{ color: '#1e293b', fontWeight: 600 }}>Đang thực hiện</Text>
+                    <Text style={{ color: COLORS.textPrimary, fontWeight: 600 }}>Đang thực hiện</Text>
                     <Text strong style={{ color: '#0284c7' }}>{stats.inProgress} / {stats.total}</Text>
                   </div>
-                  <Progress percent={inProgressPercent} strokeColor="#38bdf8" trailColor="#e0f2fe" showInfo={false} strokeWidth={12} />
+                  <Progress percent={inProgressPercent} strokeColor={COLORS.info} trailColor="#e0f2fe" showInfo={false} strokeWidth={12} />
                 </div>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                    <Text style={{ color: '#1e293b', fontWeight: 600 }}>Cần làm</Text>
-                    <Text strong style={{ color: '#db2777' }}>{stats.todo} / {stats.total}</Text>
+                    <Text style={{ color: COLORS.textPrimary, fontWeight: 600 }}>Cần làm</Text>
+                    <Text strong style={{ color: COLORS.primaryHover }}>{stats.todo} / {stats.total}</Text>
                   </div>
-                  <Progress percent={todoPercent} strokeColor="#f472b6" trailColor="#fce7f3" showInfo={false} strokeWidth={12} />
+                  <Progress percent={todoPercent} strokeColor={COLORS.secondary} trailColor={COLORS.border} showInfo={false} strokeWidth={12} />
                 </div>
               </div>
-              <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24, background: '#f8fafc', borderRadius: 16, border: '1px solid #f1f5f9', margin: '0 auto' }}>
+              <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24, background: COLORS.bgLightAlt, borderRadius: 16, border: '1px solid #f1f5f9', margin: '0 auto' }}>
                 <Progress
                   type="dashboard"
                   percent={donePercent}
@@ -194,7 +195,7 @@ const Dashboard: React.FC = () => {
                   format={(pct) => (
                     <div style={{ textAlign: 'center' }}>
                       <div style={{ fontSize: 28, fontWeight: 800, color: '#059669' }}>{pct}%</div>
-                      <div style={{ fontSize: 12, color: '#64748b', fontWeight: 500 }}>Tiến độ</div>
+                      <div style={{ fontSize: 12, color: COLORS.textSecondary, fontWeight: 500 }}>Tiến độ</div>
                     </div>
                   )}
                 />
@@ -205,16 +206,16 @@ const Dashboard: React.FC = () => {
         <Col xs={24} lg={9}>
           <AppCard
             title={
-              <span style={{ fontWeight: 700, color: '#1e293b', fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Icon icon="lucide:pie-chart" style={{ color: '#ec4899', fontSize: 20 }} /> Phân bổ
+              <span style={{ fontWeight: 700, color: COLORS.textPrimary, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Icon icon="lucide:pie-chart" style={{ color: COLORS.primary, fontSize: 20 }} /> Phân bổ
               </span>
             }
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
-                { label: 'Todo', value: stats.todo, color: '#f472b6', bg: '#fce7f3', icon: 'lucide:clipboard-list' },
-                { label: 'In Progress', value: stats.inProgress, color: '#38bdf8', bg: '#e0f2fe', icon: 'lucide:refresh-cw' },
-                { label: 'Done', value: stats.done, color: '#10b981', bg: '#d1fae5', icon: 'lucide:check-circle' },
+                { label: 'Todo', value: stats.todo, color: COLORS.secondary, bg: COLORS.border, icon: 'lucide:clipboard-list' },
+                { label: 'In Progress', value: stats.inProgress, color: COLORS.info, bg: '#e0f2fe', icon: 'lucide:refresh-cw' },
+                { label: 'Done', value: stats.done, color: COLORS.success, bg: COLORS.authRegTextLight, icon: 'lucide:check-circle' },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -222,7 +223,7 @@ const Dashboard: React.FC = () => {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <Icon icon={item.icon} style={{ fontSize: 20, color: item.color }} />
-                    <Text style={{ fontWeight: 600, color: '#1e293b' }}>{item.label}</Text>
+                    <Text style={{ fontWeight: 600, color: COLORS.textPrimary }}>{item.label}</Text>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                     <Tooltip title={`${item.value} task`}>
@@ -232,7 +233,7 @@ const Dashboard: React.FC = () => {
                           height: 36,
                           borderRadius: 10,
                           background: item.color,
-                          color: '#fff',
+                          color: COLORS.bgCard,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -260,8 +261,8 @@ const Dashboard: React.FC = () => {
       </Row>
       <AppCard
         title={
-          <span style={{ fontWeight: 700, color: '#1e293b', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Icon icon="lucide:clock" style={{ color: '#ec4899', fontSize: 20 }} /> 5 Task được tạo gần nhất
+          <span style={{ fontWeight: 700, color: COLORS.textPrimary, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Icon icon="lucide:clock" style={{ color: COLORS.primary, fontSize: 20 }} /> 5 Task được tạo gần nhất
           </span>
         }
       >

@@ -18,6 +18,7 @@ import {
 } from '@ant-design/icons'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
+import { COLORS } from '../../theme'
 const { Title, Text } = Typography
 interface LoginForm {
   email: string
@@ -44,7 +45,7 @@ const LoginPage: React.FC = () => {
     form.setFieldsValue({ email, password })
   }
   return (
-    <div className="min-h-screen flex" style={{ background: '#f1f5f9' }}>
+    <div className="min-h-screen flex" style={{ background: COLORS.bgLight }}>
       <div
         className="hidden lg:flex flex-col justify-between w-2/5 p-12"
         style={{
@@ -64,14 +65,14 @@ const LoginPage: React.FC = () => {
               boxShadow: '0 8px 24px rgba(99,102,241,0.5)',
             }}
           >
-            <ThunderboltOutlined style={{ color: '#fff', fontSize: 22 }} />
+            <ThunderboltOutlined style={{ color: COLORS.bgCard, fontSize: 22 }} />
           </div>
           <Title level={3} style={{ color: '#e0e7ff', margin: 0, fontWeight: 800 }}>
             TaskBoard
           </Title>
         </div>
         <div>
-          <Title level={2} style={{ color: '#fff', fontWeight: 800, lineHeight: 1.3 }}>
+          <Title level={2} style={{ color: COLORS.bgCard, fontWeight: 800, lineHeight: 1.3 }}>
             Quản lý công việc
             <br />
             <span style={{ color: '#a5b4fc' }}>hiệu quả hơn.</span>
@@ -99,7 +100,7 @@ const LoginPage: React.FC = () => {
             ))}
           </div>
         </div>
-        <Text style={{ color: '#6b7280', fontSize: 13 }}>
+        <Text style={{ color: COLORS.textGray, fontSize: 13 }}>
           © 2026 TaskBoard. All rights reserved.
         </Text>
       </div>
@@ -117,16 +118,16 @@ const LoginPage: React.FC = () => {
                 justifyContent: 'center',
               }}
             >
-              <ThunderboltOutlined style={{ color: '#fff', fontSize: 20 }} />
+              <ThunderboltOutlined style={{ color: COLORS.bgCard, fontSize: 20 }} />
             </div>
-            <Title level={3} style={{ margin: 0, color: '#1e293b' }}>
+            <Title level={3} style={{ margin: 0, color: COLORS.textPrimary }}>
               TaskBoard
             </Title>
           </div>
-          <Title level={2} style={{ color: '#1e293b', marginBottom: 4, fontWeight: 800 }}>
+          <Title level={2} style={{ color: COLORS.textPrimary, marginBottom: 4, fontWeight: 800 }}>
             Chào mừng trở lại 👋
           </Title>
-          <Text style={{ color: '#64748b' }}>
+          <Text style={{ color: COLORS.textSecondary }}>
             Đăng nhập vào tài khoản của bạn để tiếp tục
           </Text>
           <div
@@ -172,7 +173,7 @@ const LoginPage: React.FC = () => {
           >
             <Form.Item
               name="email"
-              label={<span style={{ fontWeight: 600, color: '#374151' }}>Email</span>}
+              label={<span style={{ fontWeight: 600, color: COLORS.textDark }}>Email</span>}
               rules={[
                 { required: true, message: 'Vui lòng nhập email' },
                 { type: 'email', message: 'Email không hợp lệ' },
@@ -180,19 +181,19 @@ const LoginPage: React.FC = () => {
             >
               <Input
                 id="login-email"
-                prefix={<MailOutlined style={{ color: '#94a3b8' }} />}
+                prefix={<MailOutlined style={{ color: COLORS.textMuted }} />}
                 placeholder="you@example.com"
                 style={{ borderRadius: 10, height: 48 }}
               />
             </Form.Item>
             <Form.Item
               name="password"
-              label={<span style={{ fontWeight: 600, color: '#374151' }}>Mật khẩu</span>}
+              label={<span style={{ fontWeight: 600, color: COLORS.textDark }}>Mật khẩu</span>}
               rules={[{ required: true, message: 'Vui lòng nhập mật khẩu' }]}
             >
               <Input.Password
                 id="login-password"
-                prefix={<LockOutlined style={{ color: '#94a3b8' }} />}
+                prefix={<LockOutlined style={{ color: COLORS.textMuted }} />}
                 placeholder="Nhập mật khẩu..."
                 style={{ borderRadius: 10, height: 48 }}
                 iconRender={(visible) =>
@@ -203,10 +204,10 @@ const LoginPage: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <Form.Item name="remember" valuePropName="checked" noStyle>
                 <Checkbox>
-                  <span style={{ color: '#374151', fontSize: 14 }}>Ghi nhớ đăng nhập</span>
+                  <span style={{ color: COLORS.textDark, fontSize: 14 }}>Ghi nhớ đăng nhập</span>
                 </Checkbox>
               </Form.Item>
-              <Text style={{ color: '#6366f1', fontSize: 14, cursor: 'pointer', fontWeight: 500 }}>
+              <Text style={{ color: COLORS.linkBlue, fontSize: 14, cursor: 'pointer', fontWeight: 500 }}>
                 Quên mật khẩu?
               </Text>
             </div>
@@ -229,10 +230,10 @@ const LoginPage: React.FC = () => {
               {isLoading ? 'Đang đăng nhập...' : 'Đăng nhập'}
             </Button>
           </Form>
-          <Divider style={{ color: '#94a3b8', fontSize: 13 }}>hoặc</Divider>
-          <Text style={{ display: 'block', textAlign: 'center', color: '#64748b' }}>
+          <Divider style={{ color: COLORS.textMuted, fontSize: 13 }}>hoặc</Divider>
+          <Text style={{ display: 'block', textAlign: 'center', color: COLORS.textSecondary }}>
             Chưa có tài khoản?{' '}
-            <Link to="/register" style={{ color: '#6366f1', fontWeight: 600 }}>
+            <Link to="/register" style={{ color: COLORS.linkBlue, fontWeight: 600 }}>
               Đăng ký ngay
             </Link>
           </Text>

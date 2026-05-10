@@ -16,6 +16,7 @@ import {
 } from '@ant-design/icons'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
+import { COLORS } from '../../theme'
 const { Title, Text } = Typography
 interface RegisterForm {
   name: string
@@ -40,7 +41,7 @@ const RegisterPage: React.FC = () => {
     }
   }
   return (
-    <div className="min-h-screen flex" style={{ background: '#f1f5f9' }}>
+    <div className="min-h-screen flex" style={{ background: COLORS.bgLight }}>
       <div
         className="hidden lg:flex flex-col justify-between w-2/5 p-12"
         style={{
@@ -60,19 +61,19 @@ const RegisterPage: React.FC = () => {
               boxShadow: '0 8px 24px rgba(16,185,129,0.5)',
             }}
           >
-            <ThunderboltOutlined style={{ color: '#fff', fontSize: 22 }} />
+            <ThunderboltOutlined style={{ color: COLORS.bgCard, fontSize: 22 }} />
           </div>
-          <Title level={3} style={{ color: '#d1fae5', margin: 0, fontWeight: 800 }}>
+          <Title level={3} style={{ color: COLORS.authRegTextLight, margin: 0, fontWeight: 800 }}>
             TaskBoard
           </Title>
         </div>
         <div>
-          <Title level={2} style={{ color: '#fff', fontWeight: 800, lineHeight: 1.3 }}>
+          <Title level={2} style={{ color: COLORS.bgCard, fontWeight: 800, lineHeight: 1.3 }}>
             Bắt đầu miễn phí
             <br />
-            <span style={{ color: '#6ee7b7' }}>ngay hôm nay.</span>
+            <span style={{ color: COLORS.authRegTextHighlight }}>ngay hôm nay.</span>
           </Title>
-          <Text style={{ color: '#a7f3d0', fontSize: 16, lineHeight: 1.7 }}>
+          <Text style={{ color: COLORS.authRegTextMuted, fontSize: 16, lineHeight: 1.7 }}>
             Tham gia cùng hàng nghìn đội nhóm đang sử dụng TaskBoard để tăng năng suất làm việc.
           </Text>
           <div className="mt-8 space-y-4">
@@ -82,13 +83,13 @@ const RegisterPage: React.FC = () => {
               'Thống kê tiến độ real-time',
               'Không cần thẻ tín dụng',
             ].map((feat) => (
-              <div key={feat} style={{ color: '#d1fae5', fontSize: 15, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Icon icon="lucide:check-circle-2" style={{ color: '#ec4899', fontSize: 20 }} /> {feat}
+              <div key={feat} style={{ color: COLORS.authRegTextLight, fontSize: 15, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Icon icon="lucide:check-circle-2" style={{ color: COLORS.primary, fontSize: 20 }} /> {feat}
               </div>
             ))}
           </div>
         </div>
-        <Text style={{ color: '#6b7280', fontSize: 13 }}>
+        <Text style={{ color: COLORS.textGray, fontSize: 13 }}>
           © 2026 TaskBoard. All rights reserved.
         </Text>
       </div>
@@ -106,16 +107,16 @@ const RegisterPage: React.FC = () => {
                 justifyContent: 'center',
               }}
             >
-              <ThunderboltOutlined style={{ color: '#fff', fontSize: 20 }} />
+              <ThunderboltOutlined style={{ color: COLORS.bgCard, fontSize: 20 }} />
             </div>
-            <Title level={3} style={{ margin: 0, color: '#1e293b' }}>
+            <Title level={3} style={{ margin: 0, color: COLORS.textPrimary }}>
               TaskBoard
             </Title>
           </div>
-          <Title level={2} style={{ color: '#1e293b', marginBottom: 4, fontWeight: 800 }}>
+          <Title level={2} style={{ color: COLORS.textPrimary, marginBottom: 4, fontWeight: 800 }}>
             Tạo tài khoản mới 🚀
           </Title>
-          <Text style={{ color: '#64748b' }}>
+          <Text style={{ color: COLORS.textSecondary }}>
             Điền thông tin bên dưới để bắt đầu sử dụng TaskBoard
           </Text>
           {error && (
@@ -138,7 +139,7 @@ const RegisterPage: React.FC = () => {
           >
             <Form.Item
               name="name"
-              label={<span style={{ fontWeight: 600, color: '#374151' }}>Họ và tên</span>}
+              label={<span style={{ fontWeight: 600, color: COLORS.textDark }}>Họ và tên</span>}
               rules={[
                 { required: true, message: 'Vui lòng nhập họ tên' },
                 { min: 2, message: 'Tên ít nhất 2 ký tự' },
@@ -146,14 +147,14 @@ const RegisterPage: React.FC = () => {
             >
               <Input
                 id="register-name"
-                prefix={<UserOutlined style={{ color: '#94a3b8' }} />}
+                prefix={<UserOutlined style={{ color: COLORS.textMuted }} />}
                 placeholder="Nguyễn Văn A"
                 style={{ borderRadius: 10, height: 48 }}
               />
             </Form.Item>
             <Form.Item
               name="email"
-              label={<span style={{ fontWeight: 600, color: '#374151' }}>Email</span>}
+              label={<span style={{ fontWeight: 600, color: COLORS.textDark }}>Email</span>}
               rules={[
                 { required: true, message: 'Vui lòng nhập email' },
                 { type: 'email', message: 'Email không hợp lệ' },
@@ -161,14 +162,14 @@ const RegisterPage: React.FC = () => {
             >
               <Input
                 id="register-email"
-                prefix={<MailOutlined style={{ color: '#94a3b8' }} />}
+                prefix={<MailOutlined style={{ color: COLORS.textMuted }} />}
                 placeholder="you@example.com"
                 style={{ borderRadius: 10, height: 48 }}
               />
             </Form.Item>
             <Form.Item
               name="password"
-              label={<span style={{ fontWeight: 600, color: '#374151' }}>Mật khẩu</span>}
+              label={<span style={{ fontWeight: 600, color: COLORS.textDark }}>Mật khẩu</span>}
               rules={[
                 { required: true, message: 'Vui lòng nhập mật khẩu' },
                 { min: 6, message: 'Mật khẩu ít nhất 6 ký tự' },
@@ -176,14 +177,14 @@ const RegisterPage: React.FC = () => {
             >
               <Input.Password
                 id="register-password"
-                prefix={<LockOutlined style={{ color: '#94a3b8' }} />}
+                prefix={<LockOutlined style={{ color: COLORS.textMuted }} />}
                 placeholder="Tối thiểu 6 ký tự"
                 style={{ borderRadius: 10, height: 48 }}
               />
             </Form.Item>
             <Form.Item
               name="confirmPassword"
-              label={<span style={{ fontWeight: 600, color: '#374151' }}>Xác nhận mật khẩu</span>}
+              label={<span style={{ fontWeight: 600, color: COLORS.textDark }}>Xác nhận mật khẩu</span>}
               dependencies={['password']}
               rules={[
                 { required: true, message: 'Vui lòng xác nhận mật khẩu' },
@@ -199,7 +200,7 @@ const RegisterPage: React.FC = () => {
             >
               <Input.Password
                 id="register-confirm-password"
-                prefix={<LockOutlined style={{ color: '#94a3b8' }} />}
+                prefix={<LockOutlined style={{ color: COLORS.textMuted }} />}
                 placeholder="Nhập lại mật khẩu"
                 style={{ borderRadius: 10, height: 48 }}
               />
@@ -224,9 +225,9 @@ const RegisterPage: React.FC = () => {
               {isLoading ? 'Đang tạo tài khoản...' : 'Tạo tài khoản'}
             </Button>
           </Form>
-          <Text style={{ display: 'block', textAlign: 'center', color: '#64748b', marginTop: 20 }}>
+          <Text style={{ display: 'block', textAlign: 'center', color: COLORS.textSecondary, marginTop: 20 }}>
             Đã có tài khoản?{' '}
-            <Link to="/login" style={{ color: '#6366f1', fontWeight: 600 }}>
+            <Link to="/login" style={{ color: COLORS.linkBlue, fontWeight: 600 }}>
               Đăng nhập
             </Link>
           </Text>

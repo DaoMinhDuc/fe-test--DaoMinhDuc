@@ -15,6 +15,7 @@ import type { TaskStatus, TaskPriority } from '../../../types/task'
 import type { Dayjs } from 'dayjs'
 import { AppCard } from '../../../components/shared/AppCard'
 import { AppButton } from '../../../components/shared/AppButton'
+import { COLORS } from '../../../theme'
 const { RangePicker } = DatePicker
 const TaskFilters: React.FC = () => {
   const dispatch = useAppDispatch()
@@ -50,8 +51,8 @@ const TaskFilters: React.FC = () => {
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#475569' }}>
-          <div style={{ background: '#fdf2f8', padding: '6px', borderRadius: '8px' }}>
-            <FilterOutlined style={{ fontSize: 16, color: '#ec4899' }} />
+          <div style={{ background: COLORS.bgPage, padding: '6px', borderRadius: '8px' }}>
+            <FilterOutlined style={{ fontSize: 16, color: COLORS.primary }} />
           </div>
           <span style={{ fontWeight: 600, fontSize: 14 }}>Bộ lọc hiển thị:</span>
         </div>
@@ -66,7 +67,7 @@ const TaskFilters: React.FC = () => {
                 onSearch={(value) => dispatch(setFilter({ searchText: value }))}
                 defaultValue={filters.searchText}
                 style={{ width: '100%' }}
-                prefix={<SearchOutlined style={{ color: '#94a3b8' }} />}
+                prefix={<SearchOutlined style={{ color: COLORS.textMuted }} />}
               />
             </Col>
             <Col xs={24} sm={12} lg={6}>
@@ -95,9 +96,9 @@ const TaskFilters: React.FC = () => {
                 onChange={handlePriorityChange}
                 style={{ width: '100%' }}
                 options={[
-                  { value: 'high', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#ef4444', fill: '#ef4444' }} /> High</span> },
-                  { value: 'medium', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#eab308', fill: '#eab308' }} /> Medium</span> },
-                  { value: 'low', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: '#22c55e', fill: '#22c55e' }} /> Low</span> },
+                  { value: 'high', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: COLORS.error, fill: COLORS.error }} /> High</span> },
+                  { value: 'medium', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: COLORS.priorityMediumIcon, fill: COLORS.priorityMediumIcon }} /> Medium</span> },
+                  { value: 'low', label: <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Icon icon="lucide:circle" style={{ color: COLORS.priorityLowIcon, fill: COLORS.priorityLowIcon }} /> Low</span> },
                 ]}
               />
             </Col>
