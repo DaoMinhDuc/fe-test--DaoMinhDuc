@@ -15,6 +15,49 @@ export const COLORS = {
   bgSidebar: 'linear-gradient(180deg, #be185d 0%, #db2777 60%, #ec4899 100%)', 
   border: '#fce7f3',        
   borderLight: '#fdf2f8',
+
+  // --- MÀU TRẠNG THÁI ƯU TIÊN (PRIORITY) ---
+  priorityLowBg: '#f0fdf4',
+  priorityLowBorder: '#86efac',
+  priorityLowText: '#166534',
+  priorityLowIcon: '#22c55e',
+  
+  priorityMediumBg: '#fffbeb',
+  priorityMediumBorder: '#fcd34d',
+  priorityMediumText: '#92400e',
+  priorityMediumIcon: '#eab308',
+
+  priorityHighBg: '#fff1f2',
+  priorityHighBorder: '#fca5a5',
+  priorityHighText: '#991b1b',
+  priorityHighIcon: '#ef4444',
+
+  // --- DẢI MÀU (GRADIENTS) ---
+  btnGradientPurple: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+  btnShadowPurple: '0 4px 12px rgba(99,102,241,0.4)',
+
+  // --- Auth Pages (Login - Violet) ---
+  authLoginBgLeft: 'linear-gradient(145deg, #4c1d95 0%, #5b21b6 50%, #6d28d9 100%)',
+  authLoginIconGradient: 'linear-gradient(135deg, #c084fc, #a855f7)',
+  authLoginBtnGradient: 'linear-gradient(135deg, #a855f7, #9333ea)',
+  authLoginTextLight: '#f3e8ff',
+  authLoginTextMuted: '#e9d5ff',
+  authLoginTextHighlight: '#d8b4fe',
+
+  // --- Auth Pages (Register - Emerald) ---
+  authRegBgLeft: 'linear-gradient(145deg, #064e3b 0%, #065f46 50%, #047857 100%)',
+  authRegIconGradient: 'linear-gradient(135deg, #34d399, #10b981)',
+  authRegBtnGradient: 'linear-gradient(135deg, #10b981, #059669)',
+  authRegTextLight: '#d1fae5',
+  authRegTextMuted: '#a7f3d0',
+  authRegTextHighlight: '#6ee7b7',
+
+  // --- Common ---
+  textDark: '#374151',
+  textGray: '#6b7280',
+  linkBlue: '#6366f1',
+  bgLight: '#f1f5f9',
+  bgLightAlt: '#f8fafc',
 }
 export const antdTheme: ThemeConfig = {
   token: {

@@ -35,6 +35,7 @@ import {
 } from '../../../utils/taskUtils'
 import StatusSelect from './StatusSelect'
 import toast from 'react-hot-toast'
+import { COLORS } from '../../../theme'
 const { Text } = Typography
 interface TaskTableProps {
   onEdit: (task: Task) => void
@@ -77,7 +78,7 @@ const TaskTable: React.FC<TaskTableProps> = ({ onEdit }) => {
       sorter: (a, b) => a.title.localeCompare(b.title),
       render: (text: string, record: Task) => (
         <div>
-          <Text strong style={{ color: '#1e293b', display: 'block' }}>
+          <Text strong style={{ color: COLORS.textPrimary, display: 'block' }}>
             {text}
           </Text>
           {record.tags && record.tags.length > 0 && (
@@ -87,8 +88,8 @@ const TaskTable: React.FC<TaskTableProps> = ({ onEdit }) => {
                   key={tag}
                   style={{
                     fontSize: 10,
-                    background: '#f1f5f9',
-                    color: '#64748b',
+                    background: COLORS.bgLight,
+                    color: COLORS.textSecondary,
                     padding: '1px 6px',
                     borderRadius: 4,
                     border: '1px solid #e2e8f0',
@@ -98,7 +99,7 @@ const TaskTable: React.FC<TaskTableProps> = ({ onEdit }) => {
                 </span>
               ))}
               {record.tags.length > 3 && (
-                <span style={{ fontSize: 10, color: '#94a3b8' }}>+{record.tags.length - 3}</span>
+                <span style={{ fontSize: 10, color: COLORS.textMuted }}>+{record.tags.length - 3}</span>
               )}
             </div>
           )}
@@ -144,7 +145,7 @@ const TaskTable: React.FC<TaskTableProps> = ({ onEdit }) => {
             >
               {initial}
             </Avatar>
-            <Text style={{ fontSize: 13, color: '#374151' }}>{val}</Text>
+            <Text style={{ fontSize: 13, color: COLORS.textDark }}>{val}</Text>
           </div>
         )
       },
@@ -166,12 +167,12 @@ const TaskTable: React.FC<TaskTableProps> = ({ onEdit }) => {
           <Tooltip title={overdue ? 'Đã quá hạn' : ''}>
             <Text
               style={{
-                color: overdue ? '#ef4444' : '#374151',
+                color: overdue ? COLORS.error : COLORS.textDark,
                 fontWeight: overdue ? 600 : 400,
                 fontSize: 13,
               }}
             >
-              {overdue && <ExclamationCircleOutlined style={{ marginRight: 4, color: '#ef4444' }} />}
+              {overdue && <ExclamationCircleOutlined style={{ marginRight: 4, color: COLORS.error }} />}
               {formatDate(val)}
             </Text>
           </Tooltip>
@@ -193,7 +194,7 @@ const TaskTable: React.FC<TaskTableProps> = ({ onEdit }) => {
               size="small"
               onClick={() => onEdit(record)}
               style={{
-                color: '#6366f1',
+                color: COLORS.linkBlue,
                 background: '#ede9fe',
                 borderRadius: 6,
               }}
@@ -215,7 +216,7 @@ const TaskTable: React.FC<TaskTableProps> = ({ onEdit }) => {
                 size="small"
                 danger
                 style={{
-                  background: '#fff1f2',
+                  background: COLORS.priorityHighBg,
                   borderRadius: 6,
                 }}
               />
@@ -269,7 +270,7 @@ const TaskTable: React.FC<TaskTableProps> = ({ onEdit }) => {
           total: filteredTasks.length,
           showSizeChanger: true,
           showTotal: (total, range) => (
-            <Text style={{ color: '#64748b' }}>
+            <Text style={{ color: COLORS.textSecondary }}>
               {range[0]}-{range[1]} / <strong>{total}</strong> task
             </Text>
           ),

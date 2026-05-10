@@ -8,6 +8,7 @@ import type { Task } from '../../../types/task'
 import { useAppSelector } from '../../../store/hooks'
 import { selectFilteredTasks } from '../../../store/tasksSlice'
 import { AppButton } from '../../../components/shared/AppButton'
+import { COLORS } from '../../../theme'
 const { Title, Text } = Typography
 const TaskList: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false)
@@ -38,11 +39,11 @@ const TaskList: React.FC = () => {
         }}
       >
         <div>
-          <Title level={3} style={{ margin: 0, color: '#1e293b' }}>
+          <Title level={3} style={{ margin: 0, color: COLORS.textPrimary }}>
             Danh sách Task
           </Title>
-          <Text style={{ color: '#64748b' }}>
-            Tổng cộng <strong style={{ color: '#db2777' }}>{filteredTasks.length}</strong> task phù hợp
+          <Text style={{ color: COLORS.textSecondary }}>
+            Tổng cộng <strong style={{ color: COLORS.primaryHover }}>{filteredTasks.length}</strong> task phù hợp
           </Text>
         </div>
         <Space>
@@ -67,7 +68,7 @@ const TaskList: React.FC = () => {
       </div>
       <div
         style={{
-          background: '#fff',
+          background: COLORS.bgCard,
           borderRadius: 16,
           padding: '20px',
           boxShadow: '0 2px 16px rgba(0,0,0,0.06)',

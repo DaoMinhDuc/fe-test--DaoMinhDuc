@@ -14,6 +14,7 @@ import { useNavigate, useLocation, Outlet } from 'react-router-dom'
 import { useAppSelector } from '../../hooks/useAppStore'
 import { selectTaskStats } from '../../store/tasksSlice'
 import { useAuth } from '../../hooks/useAuth'
+import { COLORS } from '../../theme'
 const { Sider, Header, Content } = Layout
 const { Title, Text } = Typography
 const NAV_ITEMS = [
@@ -69,7 +70,7 @@ const AppLayout: React.FC = () => {
         onCollapse={(value) => setCollapsed(value)}
         collapsed={collapsed}
         style={{
-          background: 'linear-gradient(180deg, #be185d 0%, #db2777 60%, #ec4899 100%)',
+          background: COLORS.bgSidebar,
           boxShadow: '4px 0 20px rgba(236,72,153,0.15)',
           position: 'fixed',
           top: 0,
@@ -110,7 +111,7 @@ const AppLayout: React.FC = () => {
             <Title
               level={4}
               style={{
-                color: '#fdf2f8',
+                color: COLORS.bgPage,
                 margin: 0,
                 fontWeight: 800,
                 whiteSpace: 'nowrap',
@@ -135,11 +136,11 @@ const AppLayout: React.FC = () => {
               Tổng công việc
             </Text>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 6 }}>
-              <span style={{ color: '#fff', fontSize: 28, fontWeight: 800, lineHeight: 1 }}>
+              <span style={{ color: COLORS.bgCard, fontSize: 28, fontWeight: 800, lineHeight: 1 }}>
                 {stats.total}
               </span>
               <div>
-                <div style={{ fontSize: 11, color: '#a7f3d0', fontWeight: 500 }}>
+                <div style={{ fontSize: 11, color: COLORS.authRegTextMuted, fontWeight: 500 }}>
                   ✓ {stats.done} done
                 </div>
                 <div style={{ fontSize: 11, color: '#fde047', fontWeight: 500 }}>
@@ -170,7 +171,7 @@ const AppLayout: React.FC = () => {
                     <Badge
                       count={stats.inProgress}
                       size="small"
-                      style={{ background: '#ec4899', fontSize: 10, minWidth: 18, height: 18, lineHeight: '18px', boxShadow: 'none' }}
+                      style={{ background: COLORS.primary, fontSize: 10, minWidth: 18, height: 18, lineHeight: '18px', boxShadow: 'none' }}
                     />
                   )}
                 </span>
@@ -202,10 +203,10 @@ const AppLayout: React.FC = () => {
         />
       )}
 
-      <Layout style={{ marginLeft: isMobile ? 0 : (collapsed ? 0 : 240), minHeight: '100vh', background: '#fdf2f8', transition: 'margin-left 0.2s' }}>
+      <Layout style={{ marginLeft: isMobile ? 0 : (collapsed ? 0 : 240), minHeight: '100vh', background: COLORS.bgPage, transition: 'margin-left 0.2s' }}>
         <Header
           style={{
-            background: '#fff',
+            background: COLORS.bgCard,
             padding: '0 24px',
             display: 'flex',
             alignItems: 'center',
@@ -232,7 +233,7 @@ const AppLayout: React.FC = () => {
                 justifyContent: 'center',
               }}
             />
-            <Title level={4} style={{ margin: 0, color: '#1e293b', fontWeight: 700 }}>
+            <Title level={4} style={{ margin: 0, color: COLORS.textPrimary, fontWeight: 700 }}>
               {pageTitles[selectedKey]}
             </Title>
           </div>
@@ -247,7 +248,7 @@ const AppLayout: React.FC = () => {
             <div
               style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
             >
-              <Badge dot color="#22c55e" offset={[-2, 28]}>
+              <Badge dot color={COLORS.priorityLowIcon} offset={[-2, 28]}>
                 <Avatar
                   style={{
                     background: userAvatarBg,
@@ -260,10 +261,10 @@ const AppLayout: React.FC = () => {
                 </Avatar>
               </Badge>
               <div style={{ lineHeight: 1.3 }}>
-                <div style={{ fontWeight: 600, fontSize: 13, color: '#1e293b' }}>
+                <div style={{ fontWeight: 600, fontSize: 13, color: COLORS.textPrimary }}>
                   {user?.name ?? 'User'}
                 </div>
-                <div style={{ fontSize: 11, color: '#94a3b8', textTransform: 'capitalize' }}>
+                <div style={{ fontSize: 11, color: COLORS.textMuted, textTransform: 'capitalize' }}>
                   {user?.role ?? 'member'}
                 </div>
               </div>
