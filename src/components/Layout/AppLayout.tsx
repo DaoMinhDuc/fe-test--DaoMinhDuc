@@ -1,5 +1,6 @@
 import React from 'react'
 import { Layout, Menu, Typography, Badge, Dropdown, Avatar, Button } from 'antd'
+import { Icon } from '@iconify/react'
 import {
   DashboardOutlined,
   UnorderedListOutlined,
@@ -11,8 +12,9 @@ import {
   MenuFoldOutlined,
 } from '@ant-design/icons'
 import { useNavigate, useLocation, Outlet } from 'react-router-dom'
-import { useAppSelector } from '../../hooks/useAppStore'
+import { useAppSelector, useAppDispatch } from '../../hooks/useAppStore'
 import { selectTaskStats } from '../../store/tasksSlice'
+import { selectIsDarkMode, toggleTheme } from '../../store/themeSlice'
 import { useAuth } from '../../hooks/useAuth'
 import { COLORS } from '../../theme'
 const { Sider, Header, Content } = Layout
@@ -24,7 +26,9 @@ const NAV_ITEMS = [
 const AppLayout: React.FC = () => {
   const navigate = useNavigate()
   const location = useLocation()
+  const dispatch = useAppDispatch()
   const stats = useAppSelector(selectTaskStats)
+  const isDarkMode = useAppSelector(selectIsDarkMode)
   const { user, logout } = useAuth()
   const [collapsed, setCollapsed] = React.useState(false)
   const [isMobile, setIsMobile] = React.useState(false)
@@ -237,39 +241,54 @@ const AppLayout: React.FC = () => {
               {pageTitles[selectedKey]}
             </Title>
           </div>
-          <Dropdown
-            menu={{
-              items: userMenuItems,
-              onClick: handleUserMenuClick,
-            }}
-            placement="bottomRight"
-            trigger={['click']}
-          >
-            <div
-              style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <Dropdown
+              menu={{
+                items: userMenuItems,
+                onClick: handleUserMenuClick,
+              }}
+              placement="bottomRight"
+              trigger={['click']}
             >
-              <Badge dot color={COLORS.priorityLowIcon} offset={[-2, 28]}>
-                <Avatar
-                  style={{
-                    background: userAvatarBg,
-                    fontWeight: 700,
-                    fontSize: 14,
-                  }}
-                  size={36}
-                >
-                  {userInitial}
-                </Avatar>
-              </Badge>
-              <div style={{ lineHeight: 1.3 }}>
-                <div style={{ fontWeight: 600, fontSize: 13, color: COLORS.textPrimary }}>
-                  {user?.name ?? 'User'}
-                </div>
-                <div style={{ fontSize: 11, color: COLORS.textMuted, textTransform: 'capitalize' }}>
-                  {user?.role ?? 'member'}
+              <div
+                style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+              >
+                <Badge dot color={COLORS.priorityLowIcon} offset={[-2, 28]}>
+                  <Avatar
+                    style={{
+                      background: userAvatarBg,
+                      fontWeight: 700,
+                      fontSize: 14,
+                    }}
+                    size={36}
+                  >
+                    {userInitial}
+                  </Avatar>
+                </Badge>
+                <div style={{ lineHeight: 1.3 }}>
+                  <div style={{ fontWeight: 600, fontSize: 13, color: COLORS.textPrimary }}>
+                    {user?.name ?? 'User'}
+                  </div>
+                  <div style={{ fontSize: 11, color: COLORS.textMuted, textTransform: 'capitalize' }}>
+                    {user?.role ?? 'member'}
+                  </div>
                 </div>
               </div>
-            </div>
-          </Dropdown>
+            </Dropdown>
+            <Button
+              type="text"
+              icon={<Icon icon={isDarkMode ? "lucide:sun" : "lucide:moon"} fontSize={20} />}
+              onClick={() => dispatch(toggleTheme())}
+              style={{
+                width: 40,
+                height: 40,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: isDarkMode ? '#fbbf24' : '#64748b'
+              }}
+            />
+          </div>
         </Header>
         <Content style={{ minHeight: 'calc(100vh - 64px)' }}>
           <Outlet />

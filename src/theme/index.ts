@@ -1,27 +1,27 @@
 import type { ThemeConfig } from 'antd'
 export const COLORS = {
-  primary: '#ec4899',       
-  primaryHover: '#db2777',  
-  secondary: '#f472b6',     
+  primary: '#ec4899',
+  primaryHover: '#db2777',
+  secondary: '#f472b6',
   success: '#10b981',
   warning: '#f59e0b',
   error: '#ef4444',
   info: '#38bdf8',
-  textPrimary: '#1e293b',
-  textSecondary: '#64748b',
+  textPrimary: 'var(--text-primary)',
+  textSecondary: 'var(--text-secondary)',
   textMuted: '#94a3b8',
-  bgPage: '#fdf2f8',        
-  bgCard: '#ffffff',
-  bgSidebar: 'linear-gradient(180deg, #be185d 0%, #db2777 60%, #ec4899 100%)', 
-  border: '#fce7f3',        
-  borderLight: '#fdf2f8',
+  bgPage: 'var(--bg-page)',
+  bgCard: 'var(--bg-card)',
+  bgSidebar: 'var(--bg-sidebar)',
+  border: 'var(--border)',
+  borderLight: 'var(--border)',
 
   // --- MÀU TRẠNG THÁI ƯU TIÊN (PRIORITY) ---
   priorityLowBg: '#f0fdf4',
   priorityLowBorder: '#86efac',
   priorityLowText: '#166534',
   priorityLowIcon: '#22c55e',
-  
+
   priorityMediumBg: '#fffbeb',
   priorityMediumBorder: '#fcd34d',
   priorityMediumText: '#92400e',
@@ -32,11 +32,9 @@ export const COLORS = {
   priorityHighText: '#991b1b',
   priorityHighIcon: '#ef4444',
 
-  // --- DẢI MÀU (GRADIENTS) ---
   btnGradientPurple: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
   btnShadowPurple: '0 4px 12px rgba(99,102,241,0.4)',
 
-  // --- Auth Pages (Login - Violet) ---
   authLoginBgLeft: 'linear-gradient(145deg, #4c1d95 0%, #5b21b6 50%, #6d28d9 100%)',
   authLoginIconGradient: 'linear-gradient(135deg, #c084fc, #a855f7)',
   authLoginBtnGradient: 'linear-gradient(135deg, #a855f7, #9333ea)',
@@ -44,7 +42,6 @@ export const COLORS = {
   authLoginTextMuted: '#e9d5ff',
   authLoginTextHighlight: '#d8b4fe',
 
-  // --- Auth Pages (Register - Emerald) ---
   authRegBgLeft: 'linear-gradient(145deg, #064e3b 0%, #065f46 50%, #047857 100%)',
   authRegIconGradient: 'linear-gradient(135deg, #34d399, #10b981)',
   authRegBtnGradient: 'linear-gradient(135deg, #10b981, #059669)',
@@ -53,11 +50,11 @@ export const COLORS = {
   authRegTextHighlight: '#6ee7b7',
 
   // --- Common ---
-  textDark: '#374151',
-  textGray: '#6b7280',
-  linkBlue: '#6366f1',
-  bgLight: '#f1f5f9',
-  bgLightAlt: '#f8fafc',
+  textDark: 'var(--text-dark, #374151)',
+  textGray: 'var(--text-gray, #6b7280)',
+  linkBlue: 'var(--link-blue, #6366f1)',
+  bgLight: 'var(--bg-light, #f1f5f9)',
+  bgLightAlt: 'var(--bg-light-alt, #f8fafc)',
 }
 export const antdTheme: ThemeConfig = {
   token: {
@@ -82,15 +79,15 @@ export const antdTheme: ThemeConfig = {
   components: {
     Layout: {
       siderBg: 'transparent',
-      headerBg: '#ffffff',
-      bodyBg: COLORS.bgPage,
+      headerBg: 'var(--header-bg)',
+      bodyBg: 'var(--bg-page)',
     },
     Table: {
-      headerBg: '#fdf2f8',
-      rowHoverBg: '#fbcfe8',
-      borderColor: '#fce7f3',
-      headerColor: '#9d174d',
-      headerSortActiveBg: '#fdf2f8',
+      headerBg: 'var(--table-header-bg)',
+      rowHoverBg: 'var(--table-row-hover)',
+      borderColor: 'var(--table-border)',
+      headerColor: 'var(--table-header-color)',
+      headerSortActiveBg: 'var(--table-header-bg)',
     },
     Menu: {
       darkItemSelectedBg: 'rgba(255,255,255,0.2)',

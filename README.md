@@ -4,7 +4,7 @@
 
 The TaskBoard project is a task management application featuring a modern, user-friendly interface built with React, TypeScript, and Vite.
 
-## 🚀 Installation & Running
+##  Installation & Running
 
 Environment Requirements: **Node.js** (v18+ recommended).
 
@@ -26,7 +26,7 @@ Environment Requirements: **Node.js** (v18+ recommended).
    npm run build
    ```
 
-## ✨ Implemented Features
+##  Implemented Features
 
 The application provides a complete task management system with the following features:
 
@@ -57,7 +57,7 @@ The application provides a complete task management system with the following fe
 - **Responsive Design**: Fully compatible across different screen sizes (Desktop, Tablet, Mobile) with a flexible, collapsible Sidebar.
 - Modern iconography powered by **Iconify** and **Ant Design**.
 
-## 🛠 Tech Stack
+## Tech Stack
 - **Core:** React, TypeScript, Vite.
 - **UI Framework:** Ant Design.
 - **State Management:** Redux Toolkit.

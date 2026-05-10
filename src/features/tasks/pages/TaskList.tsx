@@ -9,8 +9,12 @@ import { useAppSelector } from '../../../store/hooks'
 import { selectFilteredTasks } from '../../../store/tasksSlice'
 import { AppButton } from '../../../components/shared/AppButton'
 import { COLORS } from '../../../theme'
+import { useUrlFilters } from '../../../hooks/useUrlFilters'
+
 const { Title, Text } = Typography
+
 const TaskList: React.FC = () => {
+  useUrlFilters()
   const [modalOpen, setModalOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
   const filteredTasks = useAppSelector(selectFilteredTasks)
