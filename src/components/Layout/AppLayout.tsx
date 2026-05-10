@@ -1,5 +1,5 @@
 import React from 'react'
-import { Layout, Menu, Typography, Badge, Dropdown, Avatar } from 'antd'
+import { Layout, Menu, Typography, Badge, Dropdown, Avatar, Button } from 'antd'
 import {
   DashboardOutlined,
   UnorderedListOutlined,
@@ -7,6 +7,8 @@ import {
   LogoutOutlined,
   UserOutlined,
   SettingOutlined,
+  MenuUnfoldOutlined,
+  MenuFoldOutlined,
 } from '@ant-design/icons'
 import { useNavigate, useLocation, Outlet } from 'react-router-dom'
 import { useAppSelector } from '../../hooks/useAppStore'
@@ -24,6 +26,7 @@ const AppLayout: React.FC = () => {
   const stats = useAppSelector(selectTaskStats)
   const { user, logout } = useAuth()
   const [collapsed, setCollapsed] = React.useState(false)
+  const [isMobile, setIsMobile] = React.useState(false)
   const selectedKey = location.pathname === '/' ? '/' : '/tasks'
   const userMenuItems = [
     {
@@ -58,8 +61,13 @@ const AppLayout: React.FC = () => {
       <Sider
         width={240}
         breakpoint="lg"
-        collapsedWidth={64}
+        collapsedWidth={0}
+        onBreakpoint={(broken) => {
+          setIsMobile(broken)
+          if (broken) setCollapsed(true)
+        }}
         onCollapse={(value) => setCollapsed(value)}
+        collapsed={collapsed}
         style={{
           background: 'linear-gradient(180deg, #be185d 0%, #db2777 60%, #ec4899 100%)',
           boxShadow: '4px 0 20px rgba(236,72,153,0.15)',
@@ -178,7 +186,23 @@ const AppLayout: React.FC = () => {
           }))}
         />
       </Sider>
-      <Layout style={{ marginLeft: collapsed ? 64 : 240, minHeight: '100vh', background: '#fdf2f8', transition: 'margin-left 0.2s' }}>
+
+      {isMobile && !collapsed && (
+        <div
+          onClick={() => setCollapsed(true)}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            width: '100vw',
+            height: '100vh',
+            background: 'rgba(0,0,0,0.4)',
+            zIndex: 99,
+          }}
+        />
+      )}
+
+      <Layout style={{ marginLeft: isMobile ? 0 : (collapsed ? 0 : 240), minHeight: '100vh', background: '#fdf2f8', transition: 'margin-left 0.2s' }}>
         <Header
           style={{
             background: '#fff',
@@ -194,9 +218,24 @@ const AppLayout: React.FC = () => {
             borderBottom: '1px solid #f1f5f9',
           }}
         >
-          <Title level={4} style={{ margin: 0, color: '#1e293b', fontWeight: 700 }}>
-            {pageTitles[selectedKey]}
-          </Title>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <Button
+              type="text"
+              icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              onClick={() => setCollapsed(!collapsed)}
+              style={{
+                fontSize: '18px',
+                width: 40,
+                height: 40,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            />
+            <Title level={4} style={{ margin: 0, color: '#1e293b', fontWeight: 700 }}>
+              {pageTitles[selectedKey]}
+            </Title>
+          </div>
           <Dropdown
             menu={{
               items: userMenuItems,

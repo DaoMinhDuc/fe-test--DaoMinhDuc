@@ -7,6 +7,7 @@ import {
   Alert,
   App,
 } from 'antd'
+import { Icon } from '@iconify/react'
 import {
   MailOutlined,
   LockOutlined,
@@ -76,13 +77,13 @@ const RegisterPage: React.FC = () => {
           </Text>
           <div className="mt-8 space-y-4">
             {[
-              '✅ Quản lý không giới hạn task',
-              '✅ Phân quyền thành viên',
-              '✅ Thống kê tiến độ real-time',
-              '✅ Không cần thẻ tín dụng',
+              'Quản lý không giới hạn task',
+              'Phân quyền thành viên',
+              'Thống kê tiến độ real-time',
+              'Không cần thẻ tín dụng',
             ].map((feat) => (
-              <div key={feat} style={{ color: '#d1fae5', fontSize: 15 }}>
-                {feat}
+              <div key={feat} style={{ color: '#d1fae5', fontSize: 15, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Icon icon="lucide:check-circle-2" style={{ color: '#ec4899', fontSize: 20 }} /> {feat}
               </div>
             ))}
           </div>
